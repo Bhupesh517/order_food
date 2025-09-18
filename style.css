@@ -1,0 +1,313 @@
+/* ===== Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(90deg, #ffe29f, #ffa99f, #fad0c4);
+  min-height: 100vh;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-x: hidden;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  width: 100%;
+  background: #FF8585;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 60px;
+  position: relative;
+}
+
+.nav-list {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 40px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.nav-list li {
+  font-size: 1.1rem;
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.nav-list a {
+  text-decoration: none;
+  color: #141414;
+  transition: color 0.2s;
+}
+.nav-list a:hover {
+  color: #fff;
+}
+
+/* ===== Mobile Menu Toggle ===== */
+#menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  display: none;
+  cursor: pointer;
+}
+.menu-icon img {
+  height: 32px;
+  width: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Show nav links when checked */
+#menu-toggle:checked ~ .nav-list {
+  display: flex;
+  flex-direction: column;
+  background: #f8746d;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 100%;
+  text-align: center;
+  padding: 15px 0;
+  gap: 20px;
+  animation: fadeInDown 0.5s ease;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 100vh;
+}
+.hero-text,
+.hero-image {
+  flex: 1;
+  width: 50%;
+  min-width: 300px;
+}
+.hero-text {
+  background: linear-gradient(to right, #fffcc2, #ffd1cc);
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: fadeInLeft 1.2s ease;
+}
+.hero-text h1 {
+  font-size: clamp(28px, 5vw, 50px);
+  margin-bottom: 25px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #111;
+}
+.hero-text p {
+  margin-bottom: 40px;
+  max-width: 500px;
+  font-size: 16px;
+  color: #333;
+}
+.btn-wrapper {
+  margin-top: 10px;
+}
+.hero-text button {
+  background: #f8746d;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 14px 40px;
+  border-radius: 5px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.hero-text button:hover {
+  background: #ff5c54;
+  transform: scale(1.05);
+}
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: fadeInRight 1.2s ease;
+}
+
+/* ===== Page Break  ===== */
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+/* ===== Container Section ===== */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  height: 100vh;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeInUp 1.2s ease;
+  flex-wrap: wrap;
+}
+.images {
+  display: flex;
+  gap: 1rem;
+  flex: 1.2;
+  height: auto;
+  max-height: 500px;
+}
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+.left img {
+  width: 100%;
+  height: calc(50% - 0.5rem);
+  object-fit: cover;
+  border-radius: 5px;
+  transition: transform 0.4s ease;
+}
+.left img:hover {
+  transform: scale(1.08);
+}
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  transition: transform 0.4s ease;
+}
+.right img:hover {
+  transform: scale(1.08);
+}
+.content-box {
+  background: #ff6f61;
+  padding: 2rem 3rem;
+  border-radius: 6px;
+  flex: 0.8;
+  max-width: 400px;
+  color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: slideUp 1.2s ease;
+}
+.content-box .small-text {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+.content-box h1 {
+  font-size: clamp(20px, 4vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 2rem;
+  line-height: 1.3;
+}
+
+/* ===== Click Button (Fixed Arrow Alignment) ===== */
+.click-btn {
+  font-size: 1rem;
+  font-weight: bold;
+  color: black;
+  display: inline-flex;
+  align-items: center;     /* ✅ keeps arrow aligned with text */
+  justify-content: flex-start;
+  gap: 0.3rem;             /* tighter spacing */
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+  line-height: 1;          /* prevents vertical shift */
+}
+.click-btn:hover {
+  color: white;
+  transform: translateX(5px);
+}
+.click-btn img {
+  width: 18px;             /* slightly smaller */
+  height: auto;
+  vertical-align: middle;  /* aligns with text */
+  transition: transform 0.3s ease;
+}
+.click-btn:hover img {
+  transform: translateX(5px);
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(80px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .nav-list {
+    display: none; /* hidden until toggle */
+    flex-direction: column;
+  }
+  .menu-icon {
+    display: block;
+  }
+  .hero {
+    flex-direction: column;
+  }
+  .hero-text,
+  .hero-image {
+    width: 100%;
+  }
+  .hero-text {
+    padding: 40px 30px;
+  }
+  .hero-text h1 {
+    font-size: 32px;
+  }
+  .container {
+    flex-direction: column;
+    height: auto;
+    gap: 1.5rem;
+  }
+  .images {
+    flex-direction: column;
+    height: auto;
+    max-height: none;
+    gap: 1rem;
+  }
+  .left img,
+  .right img {
+    height: 200px;
+  }
+  .content-box {
+    text-align: center;
+  }
+}
