@@ -1,0 +1,227 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lorem Ipsum Restaurant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #fff;
+      color: #222;
+    }
+
+    /* Navbar */
+    .navbar {
+      width: 100%;
+      background: #FF8585;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px 0 0;
+      height: 60px;
+      z-index: 100;
+      box-sizing: border-box;
+    }
+    .nav-list {
+      display: flex;
+      flex: 1;
+      justify-content: center;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-list li {
+      font-size: 1.5rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+    .nav-list a {
+      text-decoration: none;
+      color: #141414;
+      transition: color 0.2s;
+    }
+    .menu-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      width: 48px;
+      margin-right: 60px;
+    }
+    .menu-icon img {
+      height: 32px;
+      width: 72px;
+      object-fit: contain;
+      display: block;
+      transition: opacity 0.2s;
+    }
+    /* Main layout */
+    .main-container {
+      display: flex;
+      width: 100vw;
+      min-height: calc(100vh - 60px);
+      overflow: hidden;
+    }
+    .left-side {
+      flex: 1 1 50%;
+      background: linear-gradient(90deg, #FFFCCF 0%, #FFD3D6 100%);
+      padding: 6vw 5vw 0 5vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 320px;
+    }
+    .left-side h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      color: #222;
+      letter-spacing: 0.15em;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      font-family: 'Montserrat', Arial, sans-serif;
+      word-break: break-word;
+    }
+    .left-side p {
+      font-size: clamp(1.08rem, 2vw, 1.25rem);
+      color: #222;
+      line-height: 1.7;
+      margin-bottom: 2.7rem;
+      max-width: 98%;
+      word-break: break-word;
+    }
+    .left-side button {
+      background: #FF8585;
+      color: #fff;
+      font-size: 1.1rem;
+      padding: 1rem 3rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+      box-shadow: 0 2px 12px rgba(255,133,133,0.09);
+      margin-top: 3vw;
+    }
+    .left-side button:hover {
+      background: #EA5F5F;
+    }
+    .right-side {
+      flex: 1 1 50%;
+      min-height: 400px;
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      min-width: 320px;
+      overflow: hidden;
+    }
+    .right-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border: none;
+    }
+    /* Responsive styles */
+    @media (max-width: 1100px) {
+      .nav-list { gap: 2.3vw; font-size: 1.1rem; }
+      .main-container { flex-direction: column; min-height: unset; }
+      .right-side img { height: 320px; }
+      .left-side, .right-side { min-width: unset; }
+      .right-side { height: 300px; }
+    }
+    @media (max-width: 700px) {
+      .navbar { padding: 0 10px; height: 50px; }
+      .nav-list { gap: 12px; font-size: 1rem; }
+      .menu-icon, .menu-icon img { height: 26px; width: 26px; }
+      .main-container { flex-direction: column; }
+      .left-side { padding: 8vw 5vw 0 5vw; }
+      .right-side img { height: 220px; }
+      .left-side h1 { font-size: 2rem; }
+      .left-side p { font-size: 1rem; }
+      .left-side button { padding: 0.92rem 1.7rem; margin-top: 7vw; }
+    }
+    @media (max-width: 430px) {
+      .navbar { padding: 0 4px; height: 46px; }
+      .nav-list { gap: 5px; font-size: 0.93rem; }
+      .menu-icon, .menu-icon img { height: 19px; width: 19px; }
+      .main-container { flex-direction: column; }
+      .left-side { padding: 9vw 3vw 0 3vw; }
+      .right-side img { height: 120px; }
+      .left-side h1 { font-size: 1.2rem; }
+      .left-side p { font-size: 0.89rem; }
+      .left-side button { padding: 0.7rem 1.7rem; font-size: 0.93rem; margin-top: 8vw; }
+    }
+    /* Handle zoom/text-size scaling safely */
+    html { min-width: 320px; font-size: 100%; }
+    .main-container,
+    .left-side,
+    .right-side {
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <ul class="nav-list">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Order</a></li>
+      <li><a href="#">Food</a></li>
+      <li><a href="#">Restaurant</a></li>
+      <li><a href="#">Testimonials</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+    <span class="menu-icon">
+      <!-- Use your own icon image file; this is just an example -->
+      <img src="/projects/web/menu-bar.png" alt="Menu bar">
+    </span>
+  </nav>
+  <!-- Main Section -->
+  <div class="main-container">
+    <div class="left-side">
+      <h1>LOREM IPSUM</h1>
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus id est vitae dolor rhoncus tristique. Maecenas metus quam, rhoncus euismod lorem in, sollicitudin viverra eros. Donec dictum luctus quam ut tristique. Curabitur nec faucibus purus. Quisque congue sem nec justo mollis, in tincidunt erat pretium. Sed pulvinar, massa ac porta viverra.
+      </p>
+      <button>Click Me</button>
+    </div>
+    <div class="right-side">
+      <img src="/projects/web/burger.jpg" alt="Burger and fries" />
+      <!-- Replace burger.jpg with your actual image filename -->
+    </div>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+  <nav class="navbar">
+    <!-- Hidden checkbox to toggle menu -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">
+      <img src="/projects/web/menu-bar.png" alt="Menu bar">
+    </label>
+
+    <ul class="nav-list">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Order</a></li>
+      <li><a href="#">Food</a></li>
+      <li><a href="#">Restaurant</a></li>
+      <li><a href="#">Testimonials</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </nav>
